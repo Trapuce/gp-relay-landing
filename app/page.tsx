@@ -1,11 +1,11 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { Features } from "@/components/sections/Features";
-import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Reviews } from "@/components/sections/Reviews";
-import { Situations } from "@/components/sections/Situations";
-import { AppDownload } from "@/components/sections/AppDownload";
+import { Hero } from "@/components/home/Hero";
+import { Steps } from "@/components/home/Steps";
+import { Trust } from "@/components/home/Trust";
+import { BecomeGp } from "@/components/home/BecomeGp";
+import { Uses } from "@/components/home/Uses";
+import { FinalCta } from "@/components/home/FinalCta";
 import { FAQ } from "@/components/sections/FAQ";
 
 const jsonLd = {
@@ -16,7 +16,7 @@ const jsonLd = {
       "@id": "https://gprelay.com/#organization",
       name: "GP Relay",
       url: "https://gprelay.com",
-      logo: "https://gprelay.com/GP RELAY.png",
+      logo: "https://gprelay.com/icon.png",
       contactPoint: {
         "@type": "ContactPoint",
         email: "contact@gprelay.com",
@@ -60,12 +60,12 @@ export default function Home() {
         <Navbar />
         <div className="flex-1 w-full">
           <Hero />
-          <HowItWorks />
-          <Reviews />
-          <Features />
-          <Situations />
+          <Steps />
+          <Trust />
+          <BecomeGp />
+          <Uses />
           <FAQ />
-          <AppDownload />
+          <FinalCta />
         </div>
         <Footer />
       </main>

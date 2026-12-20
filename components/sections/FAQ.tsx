@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     question: "Est-ce que c'est sécurisé et fiable ?",
-    answer: "Oui, la sécurité est notre priorité. Tous les profils sont vérifiés et nous offrons un système d'évaluation ainsi qu'un paiement sécurisé pour garantir la fiabilité de chaque transaction."
+    answer: "Le paiement passe par l'app : l'argent est conservé par GP Relay et versé au GP seulement après la livraison, confirmée par un code. Après chaque envoi, chacun peut laisser un avis."
   },
   {
     question: "Quels types de colis puis-je envoyer ?",
@@ -20,11 +20,11 @@ const faqs = [
   },
   {
     question: "Combien coûte l'envoi d'un colis avec GP Relay ?",
-    answer: "Le coût dépend du poids de votre colis et du prix fixé par le transporteur (GP). Le tarif moyen est généralement calculé au kilo (par ex: 10€/Kg)."
+    answer: "Le coût dépend du poids de votre colis et du prix fixé par le transporteur (GP). Le prix est fixé au kilo par le GP. S'y ajoutent des frais de service de 5 % + 0,99 €, affichés avant de payer."
   },
   {
     question: "Que faire si mon colis est perdu ou endommagé ?",
-    answer: "Notre support client est là pour vous assister. Nous recommandons de bien emballer vos colis et nous proposons également une assurance pour couvrir vos biens en cas de problème."
+    answer: "Contactez-nous depuis l'app ou à contact@gprelay.com : nous vous aidons à trouver une solution avec le GP. GP Relay ne propose pas d'assurance : emballez bien votre colis et évitez d'envoyer des objets de grande valeur."
   },
   {
     question: "Comment puis-je devenir transporteur (GP) sur GP Relay ?",
@@ -32,11 +32,11 @@ const faqs = [
   },
   {
     question: "Comment le paiement est-il géré entre expéditeur et transporteur (GP) ?",
-    answer: "Les paiements sont gérés de manière sécurisée directement via l'application. Le montant est bloqué au moment de la réservation et transféré au transporteur une fois le colis livré."
+    answer: "Les paiements sont gérés de manière sécurisée directement via l'application. Le montant est bloqué sur votre carte à la demande, débité quand le GP accepte, puis versé au GP une fois le colis livré. Si le GP refuse ou ne répond pas sous 24 h, rien n'est débité."
   },
   {
     question: "Comment contacter le support client en cas de problème ?",
-    answer: "Vous pouvez nous contacter directement depuis l'application via la rubrique d'aide, ou en nous envoyant un email à support@gpma.app."
+    answer: "Vous pouvez nous contacter directement depuis l'application via la rubrique d'aide, ou en nous écrivant à contact@gprelay.com."
   }
 ];
 
@@ -44,20 +44,20 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="py-24 bg-white">
+    <section id="faq" className="scroll-mt-24 py-24 bg-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold text-gray-900"
+            className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-950"
           >
-            FAQ
+            Questions fréquentes
           </motion.h2>
         </div>
 
-        <div className="flex flex-col rounded-xl overflow-hidden border border-gray-200">
+        <div className="flex flex-col rounded-3xl overflow-hidden border border-gray-200">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
