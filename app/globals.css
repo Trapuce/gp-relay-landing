@@ -31,6 +31,18 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
   overflow-x: hidden;
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-rise { animation: rise .7s ease-out both; }
+.animate-rise-late { animation: rise .9s .15s ease-out both; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-float-late { animation: float 6s 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise, .animate-rise-late, .animate-float, .animate-float-late { animation: none; }
 }
