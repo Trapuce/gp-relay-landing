@@ -20,7 +20,7 @@ export default function CGV() {
             Conditions Générales de Vente — GPRelay
           </h1>
           <p className="text-sm text-brand-600 font-medium">
-            Version 2.0 — En vigueur à compter du [date de mise en ligne]
+            Version 2.0 — En vigueur à compter du 20 décembre 2026
           </p>
         </div>
 

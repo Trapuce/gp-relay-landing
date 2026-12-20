@@ -18,7 +18,7 @@ export function HowItWorks() {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-bold flex items-center justify-center gap-4 text-gray-900"
           >
-            <span>📦</span> GPRelay en 3 minutes !
+            <span>📦</span> GP Relay en 3 minutes !
           </motion.h2>
         </div>
 
@@ -39,14 +39,14 @@ export function HowItWorks() {
              {/* Logo overlay on right */}
              <div className="absolute right-12 top-1/2 -translate-y-1/2 flex flex-col items-center opacity-80">
                 <div className="w-24 h-24 bg-brand-500 rounded-xl mb-4" />
-                <div className="text-brand-600 font-bold text-xl">GPRelay</div>
+                <div className="text-brand-600 font-bold text-xl">GP Relay</div>
              </div>
           </div>
           
           <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 to-transparent p-4 flex justify-between items-start text-white">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gray-300" />
-              <span className="font-medium text-lg text-white">GPRelay - Vos colis au-delà des frontières</span>
+              <span className="font-medium text-lg text-white">GP Relay - Vos colis au-delà des frontières</span>
             </div>
           </div>
 

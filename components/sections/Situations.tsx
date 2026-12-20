@@ -41,7 +41,7 @@ export function Situations() {
             viewport={{ once: true }}
             className="text-3xl md:text-5xl font-bold flex items-center justify-center gap-4 text-gray-900"
           >
-            <span>📦</span> GPRelay, pensée pour chaque situation
+            <span>📦</span> GP Relay, pensée pour chaque situation
           </motion.h2>
         </div>
 

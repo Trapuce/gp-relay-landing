@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 const faqs = [
   {
-    question: "Comment fonctionne GPRelay ?",
-    answer: "GPRelay connecte des expéditeurs avec des voyageurs ayant de l'espace disponible dans leurs bagages. Il suffit de publier une annonce ou de rechercher un trajet correspondant à vos besoins."
+    question: "Comment fonctionne GP Relay ?",
+    answer: "GP Relay connecte des expéditeurs avec des voyageurs ayant de l'espace disponible dans leurs bagages. Il suffit de publier une annonce ou de rechercher un trajet correspondant à vos besoins."
   },
   {
     question: "Est-ce que c'est sécurisé et fiable ?",
@@ -19,7 +19,7 @@ const faqs = [
     answer: "Vous pouvez envoyer des vêtements, des documents, de l'électronique (selon les règles de sécurité aérienne), ou d'autres biens non prohibés par les compagnies aériennes."
   },
   {
-    question: "Combien coûte l'envoi d'un colis avec GPRelay ?",
+    question: "Combien coûte l'envoi d'un colis avec GP Relay ?",
     answer: "Le coût dépend du poids de votre colis et du prix fixé par le transporteur (GP). Le tarif moyen est généralement calculé au kilo (par ex: 10€/Kg)."
   },
   {
@@ -27,7 +27,7 @@ const faqs = [
     answer: "Notre support client est là pour vous assister. Nous recommandons de bien emballer vos colis et nous proposons également une assurance pour couvrir vos biens en cas de problème."
   },
   {
-    question: "Comment puis-je devenir transporteur (GP) sur GPRelay ?",
+    question: "Comment puis-je devenir transporteur (GP) sur GP Relay ?",
     answer: "Inscrivez-vous sur l'application, complétez votre profil, et publiez votre annonce de voyage avec les détails de votre vol et l'espace disponible (en kilos)."
   },
   {
