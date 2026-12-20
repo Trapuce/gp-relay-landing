@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Footer() {
@@ -6,7 +7,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:flex-row md:items-start md:justify-between">
         <div className="max-w-xs">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-sm font-black text-white">GP</span>
+            <Image src="/logo.png" alt="" width={40} height={40} className="h-10 w-10 rounded-full" />
             <span className="text-lg font-extrabold text-gray-950">GP Relay</span>
           </div>
           <p className="mt-3 text-sm text-gray-500">Vos colis voyagent avec quelqu&apos;un qui part déjà.</p>
