@@ -4,7 +4,6 @@ import { Hero } from "@/components/home/Hero";
 import { Steps } from "@/components/home/Steps";
 import { Trust } from "@/components/home/Trust";
 import { BecomeGp } from "@/components/home/BecomeGp";
-import { Uses } from "@/components/home/Uses";
 import { FinalCta } from "@/components/home/FinalCta";
 import { FAQ } from "@/components/sections/FAQ";
 
@@ -63,7 +62,6 @@ export default function Home() {
           <Steps />
           <Trust />
           <BecomeGp />
-          <Uses />
           <FAQ />
           <FinalCta />
         </div>
