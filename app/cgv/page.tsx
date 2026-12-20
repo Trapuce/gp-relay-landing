@@ -20,7 +20,7 @@ export default function CGV() {
             Conditions Générales de Vente — GPRelay
           </h1>
           <p className="text-sm text-brand-600 font-medium">
-            Version 1.0 — En vigueur à compter du 1er avril 2026
+            Version 2.0 — En vigueur à compter du [date de mise en ligne]
           </p>
         </div>
 
@@ -56,9 +56,9 @@ export default function CGV() {
               </div>
               <div className="p-4 bg-brand-50 border border-brand-100 rounded-lg">
                 <h3 className="font-semibold text-gray-900 mb-2">2.2 Service de transaction — Payant</h3>
-                <p className="mb-2">La Plateforme facture une commission de <strong className="text-brand-600">10% TTC</strong> sur chaque livraison confirmée par code OTP. Cette commission couvre :</p>
+                <p className="mb-2">La Plateforme facture au Client des <strong className="text-brand-600">frais de service de 5% du prix du transport + 0,99 €</strong> par réservation, et retient au GP une commission de <strong className="text-brand-600">10% TTC</strong> sur le prix du transport. Ces montants couvrent :</p>
                 <ul className="space-y-1">
-                  {["La mise en relation entre Client et GP", "La sécurisation et le traitement du paiement via Stripe", "Le système d'escrow (paiement bloqué jusqu'à livraison)", "L'assistance en cas de litige", "La maintenance et le fonctionnement de la Plateforme"].map(i => (
+                  {["La mise en relation entre Client et GP", "La sécurisation et le traitement du paiement via Stripe", "La conservation du paiement jusqu'à la confirmation de la livraison", "L'assistance en cas de litige", "La maintenance et le fonctionnement de la Plateforme"].map(i => (
                     <li key={i} className="flex gap-2"><span className="text-brand-500 mt-1 shrink-0">•</span>{i}</li>
                   ))}
                 </ul>
@@ -72,31 +72,35 @@ export default function CGV() {
 
           {/* Article 3 */}
           <div>
-            <h2 className="text-lg font-bold text-brand-600 uppercase tracking-wide mb-4">Article 3 — Tarifs et commission</h2>
+            <h2 className="text-lg font-bold text-brand-600 uppercase tracking-wide mb-4">Article 3 — Tarifs, frais de service et commission</h2>
             <div className="space-y-4">
               <p><strong>3.1 Prix des prestations :</strong> Librement fixé entre le Client et le GP (prix au kg), négociable via la messagerie avant acceptation.</p>
               <div>
-                <p className="font-semibold text-gray-800 mb-2">3.2 Commission de la Plateforme</p>
+                <p className="font-semibold text-gray-800 mb-2">3.2 Frais de service et commission de la Plateforme</p>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm rounded-lg overflow-hidden border border-brand-100">
                     <thead>
                       <tr className="bg-brand-500 text-white">
-                        <th className="text-left p-3">Montant de la transaction</th>
-                        <th className="text-left p-3">Commission GPRelay</th>
+                        <th className="text-left p-3">Qui paie</th>
+                        <th className="text-left p-3">Montant pour GPRelay</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr className="bg-brand-50">
-                        <td className="p-3">Tout montant</td>
-                        <td className="p-3 font-bold text-brand-700">10% TTC du montant final</td>
+                        <td className="p-3">Client — frais de service</td>
+                        <td className="p-3 font-bold text-brand-700">5% du prix du transport + 0,99 € TTC, ajoutés au prix</td>
+                      </tr>
+                      <tr className="bg-white">
+                        <td className="p-3">GP — commission</td>
+                        <td className="p-3 font-bold text-brand-700">10% TTC du prix du transport, déduits de son versement</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-2">La commission est automatiquement déduite du versement au GP. Elle n&apos;est pas remboursée après livraison confirmée.</p>
+                <p className="mt-2">Le détail (prix du transport, frais de service, total) est affiché au Client avant le paiement. Les frais de service et la commission ne sont pas remboursés après livraison confirmée.</p>
               </div>
               <p><strong>3.3 Affichage des prix :</strong> Tous les prix sont en euros (€). L&apos;Éditeur est en franchise de base de TVA (article 293 B du CGI).</p>
-              <p><strong>3.4 Modification des tarifs :</strong> Toute modification du taux de commission est communiquée avec un préavis de 30 jours minimum.</p>
+              <p><strong>3.4 Modification des tarifs :</strong> Toute modification des frais de service ou du taux de commission est communiquée avec un préavis de 30 jours minimum.</p>
             </div>
           </div>
 
@@ -109,11 +113,11 @@ export default function CGV() {
                 <ol className="space-y-2">
                   {[
                     "Le Client consulte les trajets disponibles et sélectionne celui qui correspond à ses besoins.",
-                    "Le Client soumet une demande de réservation en renseignant les caractéristiques du colis et les informations de contact.",
-                    "Le GP reçoit la demande et dispose d'un délai raisonnable pour l'accepter ou la refuser.",
-                    "En cas d'acceptation, un paiement est pré-autorisé (bloqué mais non débité) sur le moyen de paiement du Client.",
+                    "Le Client soumet une demande de réservation en renseignant les caractéristiques du colis et les informations de contact. Le montant total est alors bloqué sur sa carte, sans être débité.",
+                    "Le GP reçoit la demande et dispose de 24 heures pour l'accepter ou la refuser. En cas de refus ou sans réponse dans ce délai, le blocage est levé et rien n'est débité.",
+                    "En cas d'acceptation, le Client est débité. GPRelay conserve l'argent jusqu'à la livraison.",
                     "Le GP effectue la livraison et saisit le code OTP fourni par le Client pour confirmer la remise.",
-                    "Le paiement est capturé et versé au GP, déduction faite de la commission GPRelay.",
+                    "Une fois le code validé, le GP est payé, déduction faite de la commission GPRelay.",
                   ].map((step, i) => (
                     <li key={i} className="flex gap-3">
                       <span className="w-6 h-6 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold shrink-0">{i + 1}</span>
@@ -122,8 +126,8 @@ export default function CGV() {
                   ))}
                 </ol>
               </div>
-              <p><strong>4.2 Formation du contrat :</strong> Le contrat de transport est formé dès l&apos;acceptation de la réservation par le GP. Le contrat avec l&apos;Éditeur (pour la commission) est formé à la confirmation de la livraison via le code OTP.</p>
-              <p><strong>4.3 Confirmation :</strong> L&apos;utilisateur reçoit une notification à chaque étape clé (réservation soumise, acceptée, livrée, paiement capturé).</p>
+              <p><strong>4.2 Formation du contrat :</strong> Le contrat de transport est formé dès l&apos;acceptation de la réservation par le GP. Le contrat avec l&apos;Éditeur (pour les frais de service et la commission) est formé au même moment.</p>
+              <p><strong>4.3 Confirmation :</strong> L&apos;utilisateur reçoit une notification à chaque étape clé (réservation soumise, acceptée, livrée, paiement versé).</p>
             </div>
           </div>
 
@@ -140,9 +144,9 @@ export default function CGV() {
                 </ul>
               </div>
               <p><strong>5.2 Sécurité :</strong> Toutes les transactions sont sécurisées par TLS/HTTPS et traitées dans le respect des normes PCI-DSS. GPRelay ne stocke aucune donnée bancaire.</p>
-              <p><strong>5.3 Pré-autorisation :</strong> Le montant est bloqué sur la carte du Client à l&apos;acceptation de la réservation par le GP.</p>
-              <p><strong>5.4 Capture du paiement :</strong> Le débit effectif intervient uniquement à la confirmation de livraison par code OTP. En cas d&apos;expiration du code OTP (72h), la Plateforme peut procéder à la capture automatique.</p>
-              <p><strong>5.5 Versement aux GPs :</strong> Les fonds sont versés sur le compte Stripe Connect Express du GP sous 2 à 7 jours ouvrés, déduction faite de la commission et des frais Stripe.</p>
+              <p><strong>5.3 Pré-autorisation :</strong> Le montant total (prix du transport et frais de service) est bloqué sur la carte du Client lors de sa demande de réservation, sans être débité.</p>
+              <p><strong>5.4 Débit :</strong> Le Client est débité lorsque le GP accepte la réservation. L&apos;argent est conservé sur le compte de paiement de GPRelay jusqu&apos;à la validation du code de livraison.</p>
+              <p><strong>5.5 Versement aux GPs :</strong> Après validation du code de livraison, les fonds sont versés sur le compte Stripe Connect Express du GP, déduction faite de la commission. Stripe les transfère ensuite sur son compte bancaire, en général sous 2 à 7 jours ouvrés. Un GP sans compte Stripe actif est payé une fois ce compte activé.</p>
             </div>
           </div>
 
@@ -157,7 +161,7 @@ export default function CGV() {
           <div>
             <h2 className="text-lg font-bold text-brand-600 uppercase tracking-wide mb-4">Article 7 — Annulations et remboursements</h2>
             <div className="space-y-3">
-              <p><strong>7.1 Avant acceptation du GP :</strong> Annulation gratuite, aucun débit, pré-autorisation annulée.</p>
+              <p><strong>7.1 Avant acceptation du GP :</strong> Annulation gratuite, aucun débit, blocage levé. Il en va de même si le GP refuse ou ne répond pas sous 24 heures.</p>
               <div>
                 <p className="font-semibold text-gray-800 mb-2">7.2 Après acceptation — avant prise en charge</p>
                 <div className="overflow-x-auto">
@@ -171,19 +175,19 @@ export default function CGV() {
                     <tbody className="divide-y divide-brand-100">
                       <tr className="bg-white">
                         <td className="p-3 font-semibold">Client</td>
-                        <td className="p-3">Remboursement partiel possible selon préjudice subi par le GP. L&apos;Éditeur statue en cas de litige.</td>
+                        <td className="p-3">Remboursement intégral, frais de service compris, tant que le GP n&apos;a pas pris le colis en charge.</td>
                       </tr>
                       <tr className="bg-brand-50">
                         <td className="p-3 font-semibold">GP</td>
-                        <td className="p-3">Remboursement intégral au Client. Sanction possible en cas d&apos;annulations répétées.</td>
+                        <td className="p-3">Remboursement intégral au Client, frais de service compris. Sanction possible en cas d&apos;annulations répétées.</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
               </div>
               <p><strong>7.3 Après prise en charge du colis :</strong> Traité au cas par cas, avec l&apos;Éditeur comme médiateur.</p>
-              <p><strong>7.4 Non-livraison par le GP :</strong> Remboursement intégral du Client.</p>
-              <p><strong>7.5 Commission :</strong> Non remboursée après confirmation de livraison par OTP. Non prélevée dans les autres cas d&apos;annulation.</p>
+              <p><strong>7.4 Non-livraison par le GP :</strong> Remboursement intégral du Client. Si le colis n&apos;a jamais été pris en charge, le remboursement est automatique 48 heures après la date du trajet.</p>
+              <p><strong>7.5 Frais de service et commission :</strong> Non remboursés après confirmation de livraison par code OTP. En cas de remboursement intégral, les frais de service sont remboursés et aucune commission n&apos;est prélevée.</p>
               <p><strong>7.6 Délais de remboursement :</strong> 5 à 10 jours ouvrés via Stripe sur le moyen de paiement initial.</p>
             </div>
           </div>
