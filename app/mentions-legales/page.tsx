@@ -36,7 +36,7 @@ export default function MentionsLegales() {
             <div className="p-4 bg-brand-50 border border-brand-100 rounded-lg space-y-1">
               <p><strong>Daouda Traoré</strong></p>
               <p>Auto-entrepreneur</p>
-              <p>Numéro SIRET : [À compléter]</p>
+              <p>Numéro SIRET : 105 072 144 00014</p>
               <p>Adresse : Rennes, France</p>
               <p>Email : <a href="mailto:contact@gprelay.com" className="text-brand-600 hover:underline font-medium">contact@gprelay.com</a></p>
               <p>Site web : https://gprelay.com</p>
