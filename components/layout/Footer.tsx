@@ -25,7 +25,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="pb-8 text-center text-xs text-gray-400">© {new Date().getFullYear()} GP Relay</p>
+      <p className="pb-8 text-center text-xs text-gray-400">© {new Date().getFullYear()} GP Relay · Captures de l&apos;application avec des données d&apos;exemple.</p>
     </footer>
   );
 }
