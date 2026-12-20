@@ -20,7 +20,7 @@ export default function MentionsLegales() {
             Mentions Légales — GPRelay
           </h1>
           <p className="text-sm text-brand-600 font-medium">
-            En vigueur à compter du 1er avril 2026
+            En vigueur à compter du 1er avril 2026 — Mise à jour le 20 décembre 2026
           </p>
         </div>
 
@@ -66,10 +66,11 @@ export default function MentionsLegales() {
             <div className="space-y-3">
               <div className="p-4 bg-brand-50 border border-brand-100 rounded-lg">
                 <p className="font-semibold text-gray-900 mb-1">Backend &amp; Infrastructure</p>
-                <p><strong>DigitalOcean, LLC</strong></p>
-                <p>101 Avenue of the Americas, 10th Floor</p>
-                <p>New York, NY 10013 — États-Unis</p>
-                <p>Site web : www.digitalocean.com</p>
+                <p><strong>Hetzner Online GmbH</strong></p>
+                <p>Industriestr. 25</p>
+                <p>91710 Gunzenhausen — Allemagne</p>
+                <p>Téléphone : +49 (0)9831 505-0</p>
+                <p>Site web : www.hetzner.com</p>
               </div>
               <div className="p-4 bg-brand-50 border border-brand-100 rounded-lg">
                 <p className="font-semibold text-gray-900 mb-1">Application mobile iOS</p>
