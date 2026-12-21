@@ -1,0 +1,76 @@
+name: Mise en ligne du site
+
+# Automatique : chaque pull request fusionnée dans main met gprelay.com à jour.
+# Pull request : le site est seulement construit, pour vérifier qu'il n'y a pas d'erreur.
+# Manuel : Actions > Mise en ligne du site > Run workflow.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Construire et mettre en ligne
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer
+        run: npm ci
+
+      - name: Construire
+        run: npm run build
+
+      - name: Vérifier le résultat
+        run: |
+          for f in index.html cgv/index.html mentions-legales/index.html politique-de-confidentialite/index.html logo.png; do
+            test -s "out/$f" || { echo "::error::out/$f manque, rien n'est mis en ligne"; exit 1; }
+          done
+
+      - name: Préparer la connexion
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          SSH_KEY: ${{ secrets.SITE_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::Le secret SITE_SSH_KEY manque (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/id_site)
+          cp deploy/known_hosts ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      # La clé du serveur ne permet que rsync dans /opt/gprelay/site (rrsync), rien d'autre
+      - name: Mettre en ligne
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          rsync -rtz --delete --chmod=Da+rx,Fa+r \
+            -e "ssh -i ~/.ssh/id_site -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            out/ deploy@188.245.16.128:./
+
+      - name: Le site répond
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null https://gprelay.com/
+          curl -fsS -o /dev/null https://gprelay.com/cgv/
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f ~/.ssh/id_site
